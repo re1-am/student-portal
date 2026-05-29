@@ -1,0 +1,157 @@
+{% extends 'base.html' %}
+{% block title %}Student_Portal{% endblock %}
+
+{% block body %}
+<div class="portal-form-container">
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="page-logo">&#127979; Student Admissions</div>
+        <h1>Student Portal Form</h1>
+        <p class="form-subtitle">Complete all sections to submit your application</p>
+    </div>
+
+    <p class="required-note">&#9888; Please fill in all required information accurately</p>
+
+    <form action="/portal" method="POST" enctype="multipart/form-data">
+
+
+        <!-- ── Personal Information ── -->
+        <div class="spf-card">
+            <div class="spf-section-head">
+                <span>Personal Information</span>
+            </div>
+            <div class="spf-section-body">
+
+                <!-- Photo Upload -->
+                <div class="spf-photo-row">
+                    <div class="spf-avatar-upload">
+                        <span>&#128247;</span>
+                        <span>Upload Photo</span>
+                        <input type="file" name="image" id="image" accept="image/*">
+                    </div>
+                </div>
+
+                <div class="spf-grid">
+
+                    <!-- First Name -->
+                    <div class="spf-field">
+                        <label for="firstname">First Name</label>
+                        <input type="text" name="firstname" id="firstname" placeholder="Enter first name">
+                    </div>
+
+                    <!-- Middle Name -->
+                    <div class="spf-field">
+                        <label for="middlename">Middle Name</label>
+                        <input type="text" name="middlename" id="middlename" placeholder="Middle name">
+                    </div>
+
+                    <!-- Last Name -->
+                    <div class="spf-field">
+                        <label for="lastname">Last Name</label>
+                        <input type="text" name="lastname" id="lastname" placeholder="Enter last name">
+                    </div>
+
+                    <!-- Email -->
+                    <div class="spf-field">
+                        <label for="email">Email Address</label>
+                        <input type="email" name="email" id="email" placeholder="you@example.com">
+                    </div>
+
+                    <!-- Date of Birth -->
+                    <div class="spf-field">
+                        <label for="date_of_birth">Date of Birth</label>
+                        <input type="date" name="date_of_birth" id="date_of_birth">
+                    </div>
+
+                    <!-- Gender -->
+                    <div class="spf-field">
+                        <label>Gender</label>
+                        <div class="spf-radio-group">
+                            <label class="spf-radio-label">
+                                <input type="radio" name="sex" id="male" value="male"> Male
+                            </label>
+                            <label class="spf-radio-label">
+                                <input type="radio" name="sex" id="female" value="female"> Female
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Phone Number -->
+                    <div class="spf-field">
+                        <label for="phonenumber">Phone Number</label>
+                        <input type="tel" name="phonenumber" id="phonenumber" placeholder="+233 XX XXX XXXX">
+                    </div>
+
+                    <!-- Address -->
+                    <div class="spf-field">
+                        <label for="address">Residential Address</label>
+                        <textarea name="address" id="address" placeholder="Enter your full address"></textarea>
+                    </div>
+
+                    <!-- Region -->
+                    <div class="spf-field">
+                        <label for="region">Region</label>
+                        <select name="region" id="region">
+                            <option value="">— Select Region —</option>
+                            <option>Greater Accra</option>
+                            <option>Ashanti</option>
+                            <option>Western</option>
+                            <option>Eastern</option>
+                            <option>Central</option>
+                            <option>Volta</option>
+                            <option>Northern</option>
+                            <option>Upper East</option>
+                            <option>Upper West</option>
+                            <option>Brong-Ahafo</option>
+                        </select>
+                    </div>
+
+                    <!-- District -->
+                    <div class="spf-field">
+                        <label for="district">District</label>
+                        <select name="district" id="district">
+                            <option value="">— Select District —</option>
+                        </select>
+                    </div>
+
+                    <!-- Next of Kin -->
+                    <div class="spf-field spf-full">
+                        <label for="next_of_kin">Next of Kin</label>
+                        <input type="text" name="next_of_kin" id="next_of_kin" placeholder="Full name of next of kin">
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ── Academic Information ── -->
+        <div class="spf-card">
+            <div class="spf-section-head">
+                <span>Academic Information</span>
+            </div>
+            <div class="spf-section-body">
+                <div class="spf-grid">
+
+                    <div class="spf-field">
+                        <label for="exam_score">Exam Score</label>
+                        <input type="number" name="exam_score" id="exam_score" placeholder="Enter your score">
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Submit Buttons -->
+            <div class="spf-submit-row">
+                <button type="reset" class="spf-btn-secondary">Clear Form</button>
+                <button type="submit" class="spf-btn-primary">&#10148; Submit Application</button>
+            </div>
+
+        </div>
+
+    </form>
+</div>
+
+
+{% endblock %}

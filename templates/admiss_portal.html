@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% block title %}Admission_Portal{% endblock %}
+
+{% block body %}
+<div class="admission_portal_container">
+
+    <!-- Banner -->
+    <div class="adm-banner">
+        <i class="ti ti-table" aria-hidden="true"></i>
+        <span>All student records</span>
+        <small class="adm-count">{{ students|length }} record{% if students|length != 1 %}s{% endif %}</small>
+    </div>
+
+    <!-- Filters -->
+    <form class="adm-filters" method="GET" action="">
+        <input type="search" name="q" value="{{ request.args.get('q', '') }}" placeholder="Search by name…">
+
+        <select name="admission_status">
+            <option value="">All statuses</option>
+            <option value="admitted"  {% if request.args.get('admission_status') == 'admitted'  %}selected{% endif %}>Admitted</option>
+            <option value="undecided" {% if request.args.get('admission_status') == 'undecided' %}selected{% endif %}>Undecided</option>
+        </select>
+
+        <select name="gender">
+            <option value="">All genders</option>
+            <option value="male"   {% if request.args.get('gender') == 'male'   %}selected{% endif %}>Male</option>
+            <option value="female" {% if request.args.get('gender') == 'female' %}selected{% endif %}>Female</option>
+        </select>
+
+        <input type="number" name="min_score" value="{{ request.args.get('min_score', '') }}" placeholder="Min score…" min="0" max="100">
+
+        <button type="submit">
+            <i class="ti ti-search" aria-hidden="true"></i> Search
+        </button>
+    </form>
+
+    <!-- Table card -->
+    <div class="adm-card">
+        <table class="adm-table">
+            <thead>
+                <tr>
+                    <th>S/N</th>
+                    <th>Name</th>
+                    <th>Gender</th>
+                    <th>Exam score</th>
+                    <th>Admission status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for student in students %}
+                <tr>
+                    <td class="adm-sn">{{ loop.index }}</td>
+                    <td class="adm-name">{{ student.firstname }} {{ student.lastname }}</td>
+                    <td>
+                        <span class="adm-gender-badge {% if student.gender == 'male' %}adm-gender-m{% else %}adm-gender-f{% endif %}">
+                            {{ student.gender | capitalize }}
+                        </span>
+                    </td>
+                    <td class="adm-score {% if student.exam_score >= 70 %}adm-score-hi{% else %}adm-score-lo{% endif %}">
+                        {{ student.exam_score }}<span class="adm-score-denom">/100</span>
+                    </td>
+                    <td>
+                        <span class="adm-status {% if student.admission_status == 'admitted' %}adm-admitted{% else %}adm-undecided{% endif %}">
+                            <i class="ti {% if student.admission_status == 'admitted' %}ti-circle-check{% else %}ti-clock{% endif %}" aria-hidden="true"></i>
+                            {{ student.admission_status | capitalize }}
+                        </span>
+                    </td>
+                    <td>
+                        <div class="adm-actions">
+                            <!-- View -->
+                            <a href="{{ url_for('student_detail', id=student.id) }}"
+                               class="adm-btn-icon adm-btn-view" title="View record">
+                                <i class="ti ti-eye" aria-hidden="true"></i>
+                            </a>
+                            <!-- Delete (POST form) -->
+                            <form method="POST"
+                                  action="{{ url_for('student_delete', id=student.id) }}"
+                                  onsubmit="return confirm('Delete {{ student.firstname }} {{ student.lastname }}?')"
+                                  style="display:inline;">
+                                <button type="submit" class="adm-btn-icon adm-btn-del" title="Delete record">
+                                    <i class="ti ti-trash" aria-hidden="true"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" class="adm-empty">
+                        <i class="ti ti-mood-empty" aria-hidden="true"></i>
+                        No records match your filters
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}500 — Server Error{% endblock %}
+
+{% block content %}
+<div class="card" style="text-align: center;">
+  <div class="error-code">500</div>
+  <h1 style="font-size: 1.4rem; margin-bottom: 0.4rem;">Internal Server Error</h1>
+  <p class="subtitle" style="margin-bottom: 2rem;">
+    Something went wrong on our end. Try again in a moment.
+  </p>
+  <a href="{{ url_for('home') }}" class="btn">← Back to Home</a>
+</div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}404 — Not Found{% endblock %}
+
+{% block content %}
+<div class="card" style="text-align: center;">
+  <div class="error-code">404</div>
+  <h1 style="font-size: 1.4rem; margin-bottom: 0.4rem;">Page Not Found</h1>
+  <p class="subtitle" style="margin-bottom: 2rem;">
+    The page you're looking for doesn't exist or was moved.
+  </p>
+  <a href="{{ url_for('home') }}" class="btn">← Back to Home</a>
+</div>
+{% endblock %}

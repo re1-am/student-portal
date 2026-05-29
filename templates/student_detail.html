@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+{% block title %}{{ student.firstname }} {{ student.lastname }}{% endblock %}
+
+{% block body %}
+<div class="sd-wrap">
+
+  <!-- Top: photo + personal info -->
+  <div class="sd-top">
+
+    <div class="sd-left">
+      {% if student.image %}
+      <img src="{{ url_for('static', filename='uploads/' + student.image) }}" alt="Photo of {{ student.firstname }}"
+        class="sd-photo">
+      {% else %}
+      <div class="sd-avatar-placeholder">
+        <i class="ti ti-user" aria-hidden="true"></i>
+      </div>
+      {% endif %}
+      <p class="sd-name">{{ student.firstname }} {{ student.middlename }} {{ student.lastname }}</p>
+      <span class="sd-status-badge sd-badge-{{ student.admission_status }}">
+        {{ student.admission_status | capitalize }}
+      </span>
+    </div>
+
+    <div class="sd-right">
+      <div class="sd-section-title">Personal Information</div>
+      <div class="sd-personal-fields">
+        <div class="sd-field">
+          <i class="ti ti-mail" aria-hidden="true"></i>
+          Email: <span>{{ student.email or '—' }}</span>
+        </div>
+        <div class="sd-field">
+          <i class="ti ti-gender-bigender" aria-hidden="true"></i>
+          Gender: <span>{{ student.gender | capitalize if student.gender else '—' }}</span>
+        </div>
+        <div class="sd-field">
+          <i class="ti ti-phone" aria-hidden="true"></i>
+          Phone number: <span>{{ student.phonenumber or '—' }}</span>
+        </div>
+        <div class="sd-field">
+          <i class="ti ti-calendar" aria-hidden="true"></i>
+          Date of birth: <span>{{ student.date_of_birth.strftime('%Y-%m-%d') if student.date_of_birth else '—' }}</span>
+        </div>
+        <div class="sd-field sd-field-full">
+          <i class="ti ti-map-pin" aria-hidden="true"></i>
+          Address: <span>{{ student.address or '—' }}</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Other Information -->
+  <div class="sd-block">
+    <div class="sd-block-head">Other Information</div>
+    <div class="sd-block-body">
+      <div class="sd-row">
+        <div class="sd-item">
+          <span class="sd-item-label">Region</span>
+          <span class="sd-item-value">{{ student.region or '—' }}</span>
+        </div>
+        <div class="sd-item">
+          <span class="sd-item-label">District</span>
+          <span class="sd-item-value">{{ student.district or '—' }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Academics -->
+  <div class="sd-block">
+    <div class="sd-block-head">Academics Related Information</div>
+    <div class="sd-block-body">
+      <div class="sd-row sd-row-academic">
+        <div class="sd-item">
+          <span class="sd-item-label">Next of kin</span>
+          <span class="sd-item-value">{{ student.next_of_kin or '—' }}</span>
+        </div>
+        <div class="sd-item">
+          <span class="sd-item-label">Exam score</span>
+          <span class="sd-item-value">{{ student.exam_score if student.exam_score is not none else '—' }}</span>
+        </div>
+        <div class="sd-item">
+          <span class="sd-item-label">Status</span>
+          <span class="sd-item-value">{{ student.admission_status | capitalize }}</span>
+        </div>
+        <div class="sd-item">
+          <span class="sd-item-label">Change status</span>
+          <form method="POST" action="{{ url_for('student_update_status', id=student.id) }}" class="sd-status-form">
+            <select name="admission_status" class="sd-select" onchange="this.form.submit()">
+              <option value="">— Change status —</option>
+              <option value="admitted" {% if student.admission_status=='admitted' %}selected{% endif %}>Admitted
+              </option>
+              <option value="undecided" {% if student.admission_status=='undecided' %}selected{% endif %}>Undecided
+              </option>
+            </select>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Actions -->
+  <div class="sd-actions">
+    <a href="{{ url_for('admiss_portal') }}" class="sd-btn-back">&#8592; Back to records</a>
+    <form method="POST" action="{{ url_for('student_delete', id=student.id) }}"
+      onsubmit="return confirm('Delete this student record permanently?')">
+      <button type="submit" class="sd-btn-delete">
+        <i class="ti ti-trash" aria-hidden="true"></i> Delete record
+      </button>
+    </form>
+  </div>
+
+</div>
+{% endblock %}
